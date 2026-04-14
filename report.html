@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Report Issue</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+
+.card {
+    background: white;
+    width: 350px;
+    margin: 80px auto;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+input, textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    resize: none;
+}
+
+button {
+    width: 95%;
+    padding: 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #218838;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h2>📋 Report Issue</h2>
+
+    <input type="text" id="locationBox" placeholder="Enter Location">
+
+    <textarea id="issueDesc" placeholder="Describe the issue..." rows="4"></textarea>
+
+    <button onclick="submitIssue()">Submit</button>
+</div>
+
+<script>
+function submitIssue() {
+
+    let location = document.getElementById("locationBox").value;
+    let description = document.getElementById("issueDesc").value;
+
+    fetch("http://localhost:3000/report", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            location: location,
+            issue: description
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("Issue sent to admin ✅");
+    });
+}
+</script>
+
+</body>
+</html>

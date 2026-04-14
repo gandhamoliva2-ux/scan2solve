@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f9;
+}
+
+h2 {
+    text-align: center;
+}
+
+table {
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+th {
+    background: #007bff;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>👨‍💻 Admin Dashboard</h2>
+
+<table>
+<tr>
+    <th>Location</th>
+    <th>Issue</th>
+    <th>Status</th>
+</tr>
+<tbody id="tableBody"></tbody>
+</table>
+
+<script>
+fetch("http://localhost:3000/issues")
+.then(res => res.json())
+.then(data => {
+
+    let table = document.getElementById("tableBody");
+
+    data.forEach(issue => {
+        let row = `<tr>
+            <td>${issue.location}</td>
+            <td>${issue.issue}</td>
+            <td>${issue.status}</td>
+        </tr>`;
+        table.innerHTML += row;
+    });
+
+});
+</script>
+
+</body>
+</html>
